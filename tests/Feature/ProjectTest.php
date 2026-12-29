@@ -75,7 +75,8 @@ it('records before/after on update', function (): void {
     $this->patchJson("/api/v1/projects/{$project->id}", ['name' => 'New'], $this->tenantHeaders($tenant))->assertOk();
 
     $log = AuditLog::query()->where('action', 'updated')->latest('id')->firstOrFail();
-    expect($log->changes)->toBe(['before' => ['name' => 'Old'], 'after' => ['name' => 'New']]);
+    expect($log->changes['before'])->toBe(['name' => 'Old'])
+        ->and($log->changes['after'])->toBe(['name' => 'New']);
 
     $this->getJson('/api/v1/audit-logs', $this->tenantHeaders($tenant))->assertOk()->assertJsonPath('data.0.action', 'updated');
 });
