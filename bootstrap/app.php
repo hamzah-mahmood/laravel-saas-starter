@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use App\Http\Middleware\EnsureTenantPermission;
 use App\Http\Middleware\ResolveTenant;
-use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -25,8 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Route-model binding (SubstituteBindings) must see the tenant scope, so the tenant
         // middleware is slotted right after authentication in the global priority order.
-        $middleware->appendToPriorityList(after: Authenticate::class, append: ResolveTenant::class);
-        $middleware->appendToPriorityList(after: ResolveTenant::class, append: EnsureTenantPermission::class);
+        $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: ResolveTenant::class);
+        $middleware->prependToPriorityList(before: SubstituteBindings::class, prepend: EnsureTenantPermission::class);
 
         $middleware->trustProxies(at: '*');
     })

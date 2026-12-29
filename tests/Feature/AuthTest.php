@@ -62,6 +62,10 @@ it('uses a real token end to end and can revoke it', function (): void {
 
     $this->getJson('/api/v1/tenant', $headers)->assertOk()->assertJsonPath('data.id', $tenant->id);
     $this->postJson('/api/v1/auth/logout', [], $headers)->assertNoContent();
+    $this->assertDatabaseCount('personal_access_tokens', 0);
+
+    // The test client keeps the resolved guard between requests; drop it so the next call re-authenticates.
+    $this->app['auth']->forgetGuards();
     $this->getJson('/api/v1/tenant', $headers)->assertUnauthorized();
 });
 

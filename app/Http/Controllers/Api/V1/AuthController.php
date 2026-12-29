@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
+use Laravel\Sanctum\TransientToken;
 use Symfony\Component\HttpFoundation\Response;
 
 final class AuthController extends Controller
@@ -29,7 +30,7 @@ final class AuthController extends Controller
         $token = $user->createToken($request->userAgent() ?? 'api')->plainTextToken;
 
         // The resource reports the caller's role; the caller is the user we just created.
-        $request->setUserResolver(fn () => $user);
+        Auth::setUser($user);
 
         return response()->json([
             'token' => $token,
@@ -71,8 +72,10 @@ final class AuthController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
+        /** @var PersonalAccessToken|TransientToken|null $token */
         $token = $user->currentAccessToken();
 
+        // Under Sanctum::actingAs() the token is a TransientToken, which has nothing to delete.
         if ($token instanceof PersonalAccessToken) {
             $token->delete();
         }
@@ -85,7 +88,6 @@ final class AuthController extends Controller
         /** @var User $user */
         $user = $request->user();
         $user->tokens()->delete();
-        Auth::guard('sanctum')->forgetUser();
 
         return response()->noContent();
     }

@@ -56,7 +56,7 @@ final class AuditObserver
             'auditable_type' => $model->getMorphClass(),
             'auditable_id' => $model->getKey(),
             'changes' => $changes,
-            'ip_address' => request()?->ip(),
+            'ip_address' => request()->ip(),
         ]);
     }
 

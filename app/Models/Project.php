@@ -28,6 +28,8 @@ class Project extends Model
 
     protected $fillable = ['tenant_id', 'owner_id', 'name', 'description', 'status'];
 
+    protected $attributes = ['status' => ProjectStatus::Active->value];
+
     protected function casts(): array
     {
         return ['status' => ProjectStatus::class];

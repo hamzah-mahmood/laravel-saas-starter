@@ -19,6 +19,7 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            'current_tenant_id' => null,
             'password' => static::$password ??= 'password',
             'remember_token' => Str::random(10),
         ];

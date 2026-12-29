@@ -19,7 +19,7 @@ final class TenantRegistrar
     public function register(array $userData, string $tenantName): Tenant
     {
         return DB::transaction(function () use ($userData, $tenantName): Tenant {
-            $user = User::query()->create($userData);
+            $user = User::query()->create([...$userData, 'current_tenant_id' => null]);
 
             return $this->createForUser($user, $tenantName);
         });

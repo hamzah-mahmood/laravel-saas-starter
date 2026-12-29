@@ -22,6 +22,8 @@ use Illuminate\Support\Str;
  * @property string $token
  * @property CarbonImmutable $expires_at
  * @property CarbonImmutable|null $accepted_at
+ * @property-read Tenant $tenant
+ * @property-read User $invitedBy
  */
 class Invitation extends Model
 {

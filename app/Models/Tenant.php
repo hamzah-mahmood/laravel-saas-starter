@@ -55,7 +55,7 @@ class Tenant extends Model
         return $slug;
     }
 
-    /** @return BelongsToMany<User, $this> */
+    /** @return BelongsToMany<User, $this, Membership> */
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'memberships')

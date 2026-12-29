@@ -18,7 +18,7 @@ class ProjectFactory extends Factory
         return [
             'tenant_id' => Tenant::factory(),
             'owner_id' => User::factory(),
-            'name' => fake()->unique()->catchPhrase(),
+            'name' => fake()->unique()->sentence(3),
             'description' => fake()->optional()->sentence(),
             'status' => ProjectStatus::Active,
         ];
